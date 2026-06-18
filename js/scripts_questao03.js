@@ -1,28 +1,32 @@
-const formDados = document.querySelector('#formulario')
-const divResultado = document.querySelector('#resultado')
+//PEGAR ELEMENTOS DO DOM
+const inpuIdade = document.querySelector('#idade')
+const inputPeso = document.querySelector('#peso')
+const btnVerifica = document.querySelector('#btn-verifica')
+const divResultado = document.querySelector('#div-resultado')
 
-formDados.addEventListener('submit', evt =>{
-    evt.preventDefault()
-    const form_num = new FormData(formDados)
+let cont12 = 0
+let contPode = 0
+let contNaoPode = 0
 
-    let podeDoar = 0
-    let naoPodeDoar = 0
+btnVerifica.addEventListener('click', (evt) => {
+    let idade = Number(inpuIdade.value)
+    let peso = Number(inputPeso.value)
 
-    for(let i = 0; i < 12; i++){
-        let nome = (form_num.get('nome'))
-        let idade = parseFloat(form_num.get('idade'))
-        let peso = parseFloat(form_num.get('peso'))
- 
-        if(idade > 18 && idade < 60 && peso > 50){
-          podeDoar++
-          divResultado.innerHTML = `${nome} poderá doar sangue <br>`
-        }else{
-            naoPodeDoar++
-            divResultado.innerHTML = `${nome} NÃO poderá doar sangue <br>`
-        }
-    }  
+    if ((idade >= 18) && (idade <= 60) && (peso > 50)) {
+        contPode++
+    } else {
+        contNaoPode++
+    }
 
-    divResultado.innerHTML += `${podeDoar} podem doar, ${naoPodeDoar} não podem doar`
+    cont12++
 
+    if (cont12 == 4) {
+        inpuIdade.setAttribute('disabled', 'disabled')
+        inputPeso.setAttribute('disabled', 'disabled')
+
+        divResultado.innerHTML = `TOTAL DE PESSOA QUE PODEM DOAR ${contPode} <br> TOTAL DE PESSOA QUE NÃO PODEM DOAR ${contNaoPode} `
+    }
+
+    inpuIdade.value = ''
+    inputPeso.value = ''
 })
-                                 
