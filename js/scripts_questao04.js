@@ -1,53 +1,71 @@
-//PEGAR ELEMENTOS DO DOM
-const inputIdade = document.querySelector('#idade')
-const inputNome = document.querySelector('#nome')
-const inputSexo = document.querySelector('#sexo')
-const btnVerifica = document.querySelector('#btn-verifica')
-const divResultado = document.querySelector('#resultado')
+let contador = 0;
 
-let cont20 = 0
-let contMenor18 = 0
-let contMaior65 = 0
-let entre18e65 = 0
-let contMasculino = 0
-let contFeminino = 0
+let menores18 = 0;
+let maiores65 = 0;
+let entre18e64 = 0;
+let feminino = 0;
+let masculino = 0;
 
-btnVerifica.addEventListener('click', (evt) => {
+const botao = document.getElementById("btn-verifica");
 
-    let nome = (inputNome.value)
-    let idade = Number(inputIdade.value)
-    let sexo = (inputSexo.value)
+botao.addEventListener("click", cadastrarPessoa);
 
-    console.log(nome)
-    console.log(idade)
-    console.log(sexo)
+function cadastrarPessoa() {
 
-    if (idade < 18){
-        contMenor18++
-    } else if(idade > 65){
-        contMaior65++
-    }else{
-        entre18e65++
+    let nome = document.getElementById("nome").value;
+    let idade = Number(document.getElementById("idade").value);
+    let sexo = document.getElementById("sexo").value.toUpperCase();
+
+    if (nome === "" || isNaN(idade) || sexo === "") {
+        alert("Preencha todos os campos.");
+        return;
     }
 
-    if(sexo == "feminino"){
-        contFeminino++
-    }else{
-        contMasculino++
-    }
-´=
-
-    cont20++
-
-    if (cont20 == 3) {
-        inpuIdade.setAttribute('disabled', 'disabled')
-        inputNome.setAttribute('disabled', 'disabled')
-        inputSexo.setAttribute('disabled','disabled')
-
-        divResultado.innerHTML = `Pessoas com idade inferior a 18: ${contMenor18}, acima de 65: ${contMaior65}, entre 18 e 65: ${entre18e65}, Masculino: ${contMasculino}, Feminino: ${contFeminino}`
+    // Idade
+    if (idade < 18) {
+        menores18++;
+    } else if (idade >= 65) {
+        maiores65++;
+    } else {
+        entre18e64++;
     }
 
-    inputIdade.value = ''
-    inputNome.value = ''
-    inputSexo.value = ''
-})=
+    // Sexo
+    if (sexo === "F") {
+        feminino++;
+    } else if (sexo === "M") {
+        masculino++;
+    }
+
+    contador++;
+
+    if (contador < 20) {
+
+        document.getElementById("contador").innerHTML =
+            `Pessoa ${contador + 1} de 20`;
+
+        document.getElementById("nome").value = "";
+        document.getElementById("idade").value = "";
+        document.getElementById("sexo").value = "";
+
+        document.getElementById("nome").focus();
+
+    } else {
+
+        document.getElementById("resultado").innerHTML = `
+            <h3>Resultado</h3>
+
+            <p><strong>a)</strong> Menores de 18 anos: ${menores18}</p>
+
+            <p><strong>b)</strong> Pessoas com 65 anos ou mais: ${maiores65}</p>
+
+            <p><strong>c)</strong> Pessoas entre 18 e 64 anos: ${entre18e64}</p>
+
+            <p><strong>d)</strong> Feminino: ${feminino}</p>
+
+            <p><strong>Masculino:</strong> ${masculino}</p>
+        `;
+
+        botao.disabled = true;
+    }
+}
